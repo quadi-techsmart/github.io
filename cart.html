@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewpoint" content="width=device-width initail-scale=1.0">
+        <title>Cart</title>
+        <link href="styles.css" rel="stylesheet" type="text/css">
+    </head>
+    <body>
+    <div class="image-container">
+        <img class="banner" src="images/banner.jpg" alt="banner">
+    </div>
+
+    <div class="navbar">
+        <a href="index.html" class="navbar">Home</a>
+        <a href="aboutus.html" class="navbar">About Us</a>
+        <a href="contact.html" class="navbar">Contact</a>
+        <a href="products.html" class="navbar">Products</a>
+        <a href="cart.html" class="navbar">Cart</a>
+    </div>
+    <br>
+    <div class="cart">
+        <h1>Shopping Cart</h1>
+        <div class="item">
+            <img src="images/amala_delicacy.jpg" alt="Amala & Gbegiri">
+            <span>Amala</span>
+            <span>£15</span>
+            <button id="addToCartBtn" onclick="addToCart(15)">Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="images/gizadodo.jpg" alt="Gizadodo">
+            <span>Gizadodo</span>
+            <span>£10</span>
+            <button id="addToCartBtn" onclick="addToCart(10)">Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="images/egusi_delicacy.jpg" alt="Poundo & Egusi">
+            <span>Poundo</span>
+            <span>£20</span>
+            <button id="addToCartBtn" onclick="addToCart(20)">Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="images/fried_jollof_rice.jpg" alt="Fried Rice">
+            <span>Fried Jollof Rice</span>
+            <span>£12</span>
+            <button id="addToCartBtn" onclick="addToCart(12)">Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="images/moimoi.jpg" alt="Moi-Moi">
+            <span>Moi-Moi</span>
+            <span>£5</span>
+            <button id="addToCartBtn" onclick="addToCart(5)">Add to Cart</button>
+        </div>
+        <div class="Total">
+            Total:£<span id="total">0.00</span>
+        </div>
+    </div>
+    <script>
+        let total = 0;
+        function addToCart(price) {
+            total += price;
+            document.getElementById('total').innerText = total.toFixed(2);
+        }
+    </script>
+    <audio id="cartSound" src="audio/cart_audio.mp3" preload="auto"></audio>
+    <script>
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            var sound = document.getElementById('cartSound');
+            sound.play();
+        });
+</script>
+     
+    </body>
+</html>

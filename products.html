@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewpoint" content="width=device-width initail-scale=1.0">
+        <title>Products</title>
+        <link href="styles.css" rel="stylesheet" type="text/css">
+    </head>
+    <body>
+    <div class="image-container">
+        <img class="banner" src="images/banner.jpg" alt="banner">
+    </div>
+
+    <div class="navbar">
+        <a href="index.html" class="navbar">Home</a>
+        <a href="aboutus.html" class="navbar">About Us</a>
+        <a href="contact.html" class="navbar">Contact</a>
+        <a href="products.html" class="navbar">Products</a>
+        <a href="cart.html" class="navbar">Cart</a>
+    </div>
+    <br>
+    <div>
+        <h2>Products Slide-Show</h2>
+        <h3>Go to the Shopping Cart to purchase these products</h3>
+    </div>
+    <!--SlideShow Container-->
+    <div class="slideshow-container">
+    <img class="slides" src="images/amala_delicacy.jpg" alt="Amala, Ewedu & Gbegiri">
+    <img class="slides" src="images/egusi_delicacy.jpg" alt="Poundo & Egusi Soup">
+    <img class="slides" src="images/gizadodo.jpg" alt="Gizard & Plantain-dodo">
+    <img class="slides" src="images/fried_jollof_rice.jpg" alt="Fried & Jollof Rice">
+    <img class="slides" src="images/moimoi.jpg" alt="Moi-Moi Elewe">
+
+    <!-- Controls -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <div class="dot-container">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let i;
+      let slides = document.getElementsByClassName("slides");
+      let dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex-1].style.display = "block";  
+      dots[slideIndex-1].className += " active";
+      //setTimeout(showSlides, 10000); // Change image every 10 seconds
+    }
+
+    function plusSlides(n) {
+      slideIndex += n - 1;
+      showSlides();
+    }
+
+    function currentSlide(n) {
+      slideIndex = n - 1;
+      showSlides();
+    }
+  </script>        
+    </body>
+</html>

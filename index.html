@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewpoint" content="width=device-width initail-scale=1.0">
+        <title>Home Page</title>
+        <link href="styles.css" rel="stylesheet" type="text/css">
+    </head>
+    <body>
+    <div class="image-container">
+        <img class="banner" src="images/banner.jpg" alt="banner">
+    </div>
+
+    <div class="navbar">
+        <a href="index.html" class="navbar">Home</a>
+        <a href="aboutus.html" class="navbar">About Us</a>
+        <a href="contact.html" class="navbar">Contact</a>
+        <a href="products.html" class="navbar">Products</a>
+        <a href="cart.html" class="navbar">Cart</a>
+    </div>
+        <h1>Stomach Invasion</h1><h3>Spicy! Tasty!! Delicious!!!</h3><br>
+        <h2>Our Brief Intro</h2>
+            <p> At Stomach Invasion, we are a passionate celebration of Nigeria’s vibrant culinary heritage, born from a simple belief: our local delicacies are more than just food—they are stories,<br>
+                history, and community served on a plate. Our mission is to bring the authentic, rich, and diverse tastes of Nigeria’s regions directly to your table, whether you're reconnecting with<br>
+                cherished memories or discovering these delights for the very first time. From the family kitchens at Bispham, in the North West of England (UK), we are your dedicated bridge to<br>
+                genuine Nigerian flavour.<br>
+                We meticulously source traditional recipes passed down through generations, partnering with local chefs and small-scale producers who honour the true essence of each dish. Our menu is<br>
+                a curated journey across the nation, featuring the hearty satisfaction of Abula (Amala with Gbegiri and Ewedu), the aromatic delight of Pepper Soup, the unique texture of Ofe Nsala, and<br>
+                the sweet comfort of Puff Puff and Ogi. We take immense pride in authenticity, ensuring every spice, every technique, and every presentation respects its origins.<br>
+                More than a food service, we are a community of flavour enthusiasts. We are here to nourish connections—to family, to culture, and to joy. Whether you're planning a special celebration,<br>
+                seeking a taste of home away from home, or embarking on a delicious culinary adventure, we invite you to explore, savor, and share in the magnificent tapestry of Nigerian cuisine.<br>
+                This is our story, and we can’t wait for you to taste it.
+            </p>
+
+    </body>
+    <h2>Our MENU on display</h2>
+    <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .slideshow-container {
+      max-width: 400px;
+      position: relative;
+      margin: 50px auto;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: none;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Next & previous buttons */
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .next {
+      right: 0;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    /* Dots */
+    .dot-container {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .dot {
+      height: 15px;
+      width: 15px;
+      margin: 0 3px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.6s ease;
+      cursor: pointer;
+    }
+
+    .active {
+      background-color: #717171;
+    }
+  </style>
+<body>
+
+  <div class="slideshow-container">
+    <img class="slides" src="images/amala_delicacy.jpg" alt="Product 1">
+    <img class="slides" src="images/egusi_delicacy.jpg" alt="Product 2">
+    <img class="slides" src="images/gizadodo.jpg" alt="Product 3">
+    <img class="slides" src="images/fried_jollof_rice.jpg" alt="Product 4">
+    <img class="slides" src="images/moimoi.jpg" alt="Product 5">
+
+    <!-- Controls -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <div class="dot-container">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let i;
+      let slides = document.getElementsByClassName("slides");
+      let dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex-1].style.display = "block";  
+      dots[slideIndex-1].className += " active";
+      setTimeout(showSlides, 5000); // Change image every 10 seconds
+    }
+
+    function plusSlides(n) {
+      slideIndex += n - 1;
+      showSlides();
+    }
+
+    function currentSlide(n) {
+      slideIndex = n - 1;
+      showSlides();
+    }
+  </script>
+
+</body>
+</html>        
